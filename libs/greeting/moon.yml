@@ -1,0 +1,10 @@
+language: odin
+layer: library
+
+tasks:
+  check:
+    command: ['proto', 'run', 'odin', '--', 'check', '.', '-no-entry-point']
+    inputs: ['**/*.odin']
+  test:
+    command: ['proto', 'run', 'odin', '--', 'test', '.']
+    inputs: ['**/*.odin']

@@ -1,0 +1,5 @@
+odin = "2026-12"
+moon = "2.6.6"
+
+[plugins.tools]
+odin = "file://./plugins/odin.toml"

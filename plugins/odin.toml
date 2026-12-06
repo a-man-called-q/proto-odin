@@ -1,0 +1,36 @@
+format = "2"
+
+[metadata]
+name = "Odin"
+type = "language"
+
+[resolve]
+index_url = "https://api.github.com/repos/odin-lang/Odin/releases?per_page=100"
+index_version_key = "tag_name"
+version_pattern = '^dev-(\d{4}-(?:0[1-9]|1[0-2]))$'
+
+[install]
+download_url = "https://github.com/odin-lang/Odin/releases/download/dev-{version}/{download_name}"
+
+[locate.exes.odin]
+exe_path = "odin"
+primary = true
+
+[platform.macos]
+archs = ["arm64"]
+download_name = "odin-macos-arm64-dev-{version}.tar.gz"
+archive_prefix = "odin-macos-arm64-*"
+
+[platform.linux]
+archs = ["x64", "arm64"]
+download_name = "odin-linux-{arch}-dev-{version}.tar.gz"
+archive_prefix = "odin-linux-{arch}-*"
+
+[platform.linux.arch]
+x64 = "amd64"
+
+[platform.windows]
+archs = ["x64"]
+download_name = "odin-windows-amd64-dev-{version}.zip"
+archive_prefix = "dist"
+exe_path = "odin.exe"

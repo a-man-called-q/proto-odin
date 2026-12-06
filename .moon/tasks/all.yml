@@ -1,0 +1,7 @@
+implicitInputs:
+  - '/.prototools'
+  - '/plugins/odin.toml'
+  - '$PROTO_ODIN_VERSION'
+
+taskOptions:
+  shell: false

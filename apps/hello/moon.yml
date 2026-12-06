@@ -1,0 +1,27 @@
+language: odin
+layer: application
+dependsOn: [greeting]
+
+fileGroups:
+  sources:
+    - '**/*.odin'
+    - '/libs/greeting/**/*.odin'
+
+tasks:
+  check:
+    command: ['proto', 'run', 'odin', '--', 'check', '.', '-collection:libs=../../libs']
+    inputs: ['@group(sources)']
+  build:
+    command: ['proto', 'run', 'odin', '--', 'build', '.', '-collection:libs=../../libs', '-out:hello']
+    inputs: ['@group(sources)']
+    outputs:
+      - file: 'hello'
+        optional: true
+      - file: 'hello.exe'
+        optional: true
+  run:
+    command: ['proto', 'run', 'odin', '--', 'run', '.', '-collection:libs=../../libs', '-out:hello-run', '--']
+    inputs: ['@group(sources)']
+    options:
+      cache: false
+      runInCI: false
